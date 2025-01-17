@@ -6,9 +6,7 @@ Stay updated with the latest news and updates about OpenGoalz:
 
 - [GitHub Repository](https://github.com/your-username/your-repo)
 - [Official Website](https://your-website.com)
-- [Twitter](https://twitter.com/your-profile)
 - [Facebook](https://facebook.com/your-profile)
-- [LinkedIn](https://linkedin.com/in/your-profile)
 
 ## License
 
