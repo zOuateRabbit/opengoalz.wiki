@@ -2,15 +2,17 @@
 
 - [Home](Home)
 - **Game Mechanics**
-  - [Overview](GameMechanics/Overview)
-  - [Seasons](GameMechanics/Seasons)
-  - [Leagues](GameMechanics/Leagues)
+  - [Overview](Overview)
+  - [Seasons](Seasons)
+  - [Leagues](Leagues)
 - **Transfers**
-  - [Handling](Transfers/Handling)
-- [Club Finances Handling](ClubFinances)
-- [Player Attributes](Attributes)
-- [Player Training](Training)
-- [Features](Features)
+  - [Handling](Handling)
+- **Club**
+  - [Finances Handling](Finances)
+  - [Staff](Staff)
+- **Players**
+  - [Player Attributes](Attributes)
+  - [Player Training](Training)
 - [TODO](TODO)
 - **Development**
   - [Setup](Development/Setup)
