@@ -1,6 +1,6 @@
 # Player Attributes
 
-Players have various attributes that affect their performance:
+[Players](../Players/Players) have various attributes that affect their performance during a [game](../Games_Simulation/Games_Simulation):
 
 ## Main Skills
 

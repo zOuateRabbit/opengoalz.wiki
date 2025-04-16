@@ -10,25 +10,26 @@ This wiki is organized into several sections to help you understand the differen
 
 Below is the sidebar navigation for quick access to all sections of the wiki:
 
-- **Game**
-  - [Overview](Game/Game)
-- **Game Mechanics**
-  - [Overview](GameMechanics/Overview)
-  - [Seasons](GameMechanics/Seasons)
-  - [Leagues](GameMechanics/Leagues)
+- **OpenGoalZ Mechanics**
+  - [Mechanics](OpenGoalz_Mechanics)
+  - [Leagues](Leagues)
 - **Club**
-  - [Finances Handling](Club/Finances)
-  - [Staff](Club/Staff)
+  - [Clubs](Clubs)
+  - [Finances](Finances)
+  - [Staff](Staff)
 - **Players**
-  - [Attributes](Players/Attributes)
-  - [Training](Players/Training)
+  - [Players Overview](Players)
+  - [Attributes](Attributes)
+  - [Training](Training)
 - **Transfers**
-  - [Transfers](Transfers/Transfers)
-  - [Poaching](Transfers/Poaching)
+  - [Transfers](Transfers)
+  - [Poaching](Poaching)
+- **Games**
+  - [Games Simulation](Games_Simulation)
 - **Development**
-  - [Setup](Development/Setup)
-  - [Contributing Guidelines](Development/Contributing)
   - [TODO](TODO)
+  - [Setup](Development/Setup)
+  - [Contributing Guidelines](Contributing)
 
 ## Contributing
 
