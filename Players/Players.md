@@ -1,10 +1,10 @@
 # Players Overview
 
-Players are the core of your [club](../Clubs/Clubs) in OpenGoalz. Managing and developing your players effectively is key to achieving success in the game. This section provides an overview of player-related mechanics.
+Players are the core of your [club](Clubs) in OpenGoalz. Managing and developing your players effectively is key to achieving success in the game. This section provides an overview of player-related mechanics.
 
 ## Player Attributes
 
-Each player has a set of [attributes](../Players/Attribute) that determine their performance during a [game](../Games/Games_Simulation). These attributes are divided into:
+Each player has a set of [attributes](Attribute) that determine their performance during a [game](../Games/Games_Simulation). These attributes are divided into:
 
 - **Main Skills**: Football-specific skills such as scoring, defense, and passing.
 - **Other Skills**: Mental and physical attributes like stamina, motivation, and leadership.
