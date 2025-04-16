@@ -1,12 +1,12 @@
 # OpenGoalz Wiki
 
-- [Home](Home.md)
-- [Game Structure](GameStructure.md)
-- [Transfer Handling](TransferHandling.md)
-- [Club Finances Handling](ClubFinances.md)
-- [Player Management and Training](PlayerManagement.md)
-- [Features](Features.md)
-- [TODO](TODO.md)
+- [Home](Home)
+- [Game Structure](GameStructure)
+- [Transfer Handling](TransferHandling)
+- [Club Finances Handling](ClubFinances)
+- [Player Management and Training](PlayerManagement)
+- [Features](Features)
+- [TODO](TODO)
 - **Players**
-  - [Attributes](Players/Attributes.md)
-  - [Training](Players/Training.md)
+  - [Attributes](Players/Attributes)
+  - [Training](Players/Training)

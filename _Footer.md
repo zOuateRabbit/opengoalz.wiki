@@ -6,7 +6,7 @@ Stay updated with the latest news and updates about OpenGoalz:
 
 - [Website](https://opengoalz.vercel.app/)
 - [GitHub Repository](https://github.com/Pierre160493/opengoalz)
-- [Wiki Home](Home.md)
+- [Wiki Home](./Home)
 
 ## License
 
