@@ -5,15 +5,18 @@
   - [Overview](Overview)
   - [Seasons](Seasons)
   - [Leagues](Leagues)
-- **Transfers**
-  - [Handling](Handling)
 - **Club**
   - [Finances Handling](Finances)
   - [Staff](Staff)
 - **Players**
   - [Player Attributes](Attributes)
   - [Player Training](Training)
-- [TODO](TODO)
+- **Transfers**
+  - [Transfers](Transfers)
+  - [Poaching](Poaching)
+- **Games**
+  - [Overview](Games/Games)
 - **Development**
+  - [TODO](TODO)
   - [Setup](Development/Setup)
-  - [Contributing Guidelines](Development/Contributing)
+  - [Contributing Guidelines](Contributing)

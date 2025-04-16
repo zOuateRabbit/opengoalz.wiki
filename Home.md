@@ -1,6 +1,6 @@
 # OpenGoalz
 
-OpenGoalz is an open-source football management game of amateur football. You manage all of the club's decisions in order to climb the ranks and be the best club! The goal is to create a more realistic and dynamic experience (than Hattrick or FM), playable online against other managers.
+OpenGoalz is an open-source football management game where you take on the role of a club manager. Your goal is to make strategic decisions to lead your club to success, competing against other managers in a dynamic and realistic football environment.
 
 ## Using the Wiki
 
@@ -10,6 +10,8 @@ This wiki is organized into several sections to help you understand the differen
 
 Below is the sidebar navigation for quick access to all sections of the wiki:
 
+- **Game**
+  - [Overview](Game/Game)
 - **Game Mechanics**
   - [Overview](GameMechanics/Overview)
   - [Seasons](GameMechanics/Seasons)
@@ -21,7 +23,8 @@ Below is the sidebar navigation for quick access to all sections of the wiki:
   - [Attributes](Players/Attributes)
   - [Training](Players/Training)
 - **Transfers**
-  - [Handling](Transfers/Handling)
+  - [Transfers](Transfers/Transfers)
+  - [Poaching](Transfers/Poaching)
 - **Development**
   - [Setup](Development/Setup)
   - [Contributing Guidelines](Development/Contributing)

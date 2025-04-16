@@ -1,25 +1,25 @@
 # TODO
 
-## Normal Priority
+## Easy
 
 - Display Events of Current Games According to Time.
-
-## Easy Priority
-
-- Game Simulation Extra Cases: Handle injuries, substitutions, and free kicks.
-- Split money for transfers:
+- Split money for transfers (for example):
   - 4%: For the league.
   - 1%: For international cup.
   - 10%: For previous clubs.
 - Slight updates of players' other skills (Leadership, Discipline, etc.) to modify staff weight.
+- Change point system to Win/Draw/Loss/Forfeit (4/2/1/0) instead of (3/1/0/0) ???
+
+## Medium
+
+- Game Simulation Extra Cases: Handle injuries, substitutions, and free kicks.
 - Make a trigger on the cash column of the clubs table to perfectly handle money in a closed loop.
+- Add players bonus money depending on the number of goals, assists, best scorer etc...
+- Weather conditions (rain, snow, etc.) that can affect the game.
+- Game start time depending on the time zone of the club.
 
-## Medium Priority
+## Hard
 
-- Poaching players: Add the possibility of poaching players (easier for players belonging to bot clubs).
-- Handle Training and Staff: Create a staff table where staff have mental stats like loyalty, seriousness, motivation, discipline, and communication skills.
-- Select Followed (or Favorite) Clubs and Players and Access It from the UserPage.
-
-## Hard Priority
-
-- Solo Mode Like FM Where You Can Advance at Your Speed: Have more multiverses (can start becoming heavy for the database).
+- Solo Mode Like FM Where You Can Advance at Your Speed:
+  - Have more multiverses (can start becoming heavy for the database)
+  - Possibility of local database (SQLite).
