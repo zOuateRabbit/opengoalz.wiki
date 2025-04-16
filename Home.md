@@ -8,12 +8,13 @@ This wiki is organized into several sections to help you understand the differen
 
 ### Sections
 
-- [Game Structure](GameStructure.md): Learn about the structure of seasons, leagues, and end-of-season mechanics.
-- [Transfer Handling](TransferHandling.md): Understand how player transfers work, including bidding and outcomes.
-- [Club Finances Handling](ClubFinances.md): Explore how club finances are managed, including expenses, taxes, and debt handling.
-- [Players](Players/Attributes.md): Learn about player attributes, training, and management.
-- [Features](Features.md): A list of key features that make OpenGoalz unique.
-- [TODO](TODO.md): A list of planned features and improvements for the game.
+- [Game Structure](GameStructure): Learn about the structure of seasons, leagues, and end-of-season mechanics.
+- [Transfer Handling](TransferHandling): Understand how player transfers work, including bidding and outcomes.
+- [Club Finances Handling](ClubFinances): Explore how club finances are managed, including expenses, taxes, and debt handling.
+- [Player Attributes](Attributes): Learn about player attributes.
+- [Player Training](Training): Learn about player training and updates.
+- [Features](Features): A list of key features that make OpenGoalz unique.
+- [TODO](TODO): A list of planned features and improvements for the game.
 
 ## Contributing
 

@@ -8,5 +8,5 @@
 - [Features](Features)
 - [TODO](TODO)
 - **Players**
-  - [Attributes](Players/Attributes)
-  - [Training](Players/Training)
+  - [Attributes](Attributes)
+  - [Training](Training)
