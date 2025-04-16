@@ -1,21 +1,22 @@
 # OpenGoalz Wiki
 
 - [Home](Home)
-- **Game Mechanics**
-  - [Overview](Overview)
-  - [Seasons](Seasons)
+- **OpenGoalZ Mechanics**
+  - [Mechanics](OpenGoalz Mechanics)
   - [Leagues](Leagues)
 - **Club**
-  - [Finances Handling](Finances)
+  - [Clubs](Clubs)
+  - [Finances](Finances)
   - [Staff](Staff)
 - **Players**
-  - [Player Attributes](Attributes)
-  - [Player Training](Training)
+  - [Players Overview](Players)
+  - [Attributes](Attributes)
+  - [Training](Training)
 - **Transfers**
   - [Transfers](Transfers)
   - [Poaching](Poaching)
 - **Games**
-  - [Overview](Games/Games)
+  - [Games Simulation](Games Simulation)
 - **Development**
   - [TODO](TODO)
   - [Setup](Development/Setup)
