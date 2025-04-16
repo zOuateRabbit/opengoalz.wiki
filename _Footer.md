@@ -4,9 +4,9 @@
 
 Stay updated with the latest news and updates about OpenGoalz:
 
-- [GitHub Repository](https://github.com/your-username/your-repo)
-- [Official Website](https://your-website.com)
-- [Facebook](https://facebook.com/your-profile)
+- [Web Site](https://opengoalz.vercel.app/)
+- [GitHub Repository](https://github.com/Pierre160493/opengoalz)
+- [Project Wiki](https://github.com/Pierre160493/opengoalz/wiki)
 
 ## License
 
