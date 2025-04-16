@@ -2,7 +2,7 @@
 
 - [Home](Home)
 - **OpenGoalZ Mechanics**
-  - [Mechanics](OpenGoalz Mechanics)
+  - [Mechanics](OpenGoalz_Mechanics)
   - [Leagues](Leagues)
 - **Club**
   - [Clubs](Clubs)
@@ -16,7 +16,7 @@
   - [Transfers](Transfers)
   - [Poaching](Poaching)
 - **Games**
-  - [Games Simulation](Games Simulation)
+  - [Games Simulation](Games_Simulation)
 - **Development**
   - [TODO](TODO)
   - [Setup](Development/Setup)
