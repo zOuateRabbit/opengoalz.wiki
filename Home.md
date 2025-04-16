@@ -8,23 +8,24 @@ This wiki is organized into several sections to help you understand the differen
 
 ### Sections
 
+Below is the sidebar navigation for quick access to all sections of the wiki:
+
 - **Game Mechanics**
-  - [Overview of OpenGoalZ](Overview): Learn about the mechanics of the game.
-  - [Seasons](Seasons): Details about season length and game frequency.
-  - [Leagues](Leagues): Explanation of league structures and promotion/relegation.
+  - [Overview](GameMechanics/Overview)
+  - [Seasons](GameMechanics/Seasons)
+  - [Leagues](GameMechanics/Leagues)
 - **Club**
-  - [Finances Handling](Club/Finances): Explore how club finances are managed, including expenses, taxes, and debt handling.
-  - [Staff](Club/Staff): Learn about the roles and management of club staff.
+  - [Finances Handling](Club/Finances)
+  - [Staff](Club/Staff)
 - **Players**
-  - [Attributes](Attributes): Learn about player attributes.
-  - [Training](Training): Learn about player training and updates.
-  - [Features](Features): A list of key features that make OpenGoalz unique.
+  - [Attributes](Players/Attributes)
+  - [Training](Players/Training)
 - **Transfers**
-  - [Handling](Transfers/Handling): Understand how player transfers work, including bidding and outcomes.
+  - [Handling](Transfers/Handling)
 - **Development**
-  - [TODO](TODO): A list of planned features and improvements for the game.
-  - [Setup](Setup): Learn how to set up the development environment.
-  - [Contributing Guidelines](Contributing): Understand how to contribute to the project.
+  - [Setup](Development/Setup)
+  - [Contributing Guidelines](Development/Contributing)
+  - [TODO](TODO)
 
 ## Contributing
 
