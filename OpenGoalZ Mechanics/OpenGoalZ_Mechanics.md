@@ -28,8 +28,8 @@ The [club](../Clubs/Clubs) is managed by a human manager or controlled by bots i
 
 - **Game Tactics**: Formations, strategies, and in-game decisions.
 - **[Finances](../Clubs/Finances)**: Managing budgets, expenses, and revenues.
-- **[Staff](../Clubs/Staff)**: Hiring and managing coaches, scouts, and other staff members.
-- **[Players](../Players/Players)**: Training, scouting, and transfers.
+- **[Staff](../Clubs/Staff)**: Hiring and managing coach and scouts.
+- **[Players](../Players/Players)**: Manage your squad.
 - **[Transfers](../Transfers/Transfers)**: Acquiring and selling players.
 - **[Poaching](../Transfers/Poaching)**: Influencing players from other clubs to join your team.
 
@@ -54,9 +54,3 @@ OpenGoalz supports multiple multiverses, each with a specific game speed to suit
 - **2x**: 2 games per week.
 - **7x**: 1 game per day.
 - **14x**: 2 games per day.
-
-## Key Highlights
-
-- **Dynamic Gameplay**: Weekly matches simulate realistic football scenarios.
-- **Strategic Depth**: Managers must balance tactics, finances, and player development.
-- **Global Competition**: Compete against managers worldwide in a structured league system.
