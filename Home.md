@@ -1,6 +1,6 @@
 # OpenGoalz
 
-OpenGoalz is an open-source football management game where you take on the role of a club manager. Your goal is to make strategic decisions to lead your club to success, competing against other managers in a dynamic and realistic football environment.
+**OpenGoalz** is an open-source football management game where you take on the role of a club manager. Your goal is to make strategic decisions to lead your club to success, competing against other managers in a dynamic and realistic football environment.
 
 ## Using the Wiki
 
@@ -33,6 +33,10 @@ Below is the sidebar navigation for quick access to all sections of the wiki:
 ## Contributing
 
 Contributions are welcome! Please fork the repository and submit pull requests.
+
+## Community
+
+Join our community on Discord to discuss the project, share ideas, and get support: <https://discord.gg/M2eQ3HK7vQ>
 
 ## License
 
