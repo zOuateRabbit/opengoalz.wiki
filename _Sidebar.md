@@ -10,7 +10,7 @@
   - [Staff](Staff)
 - **Players**
   - [Players Overview](Players)
-  - [Attributes](Attributes)
+  - [Stats](Stats)
   - [Training](Training)
 - **Transfers**
   - [Transfers](Transfers)

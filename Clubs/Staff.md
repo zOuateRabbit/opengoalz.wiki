@@ -14,14 +14,6 @@ The staff in OpenGoalz plays a crucial role in the success of a club. They help 
    - Help identify talented players for transfers.
    - Can also influence players from other clubs to join your club.
 
-3. **Physiotherapists**:
-   - Manage player injuries and recovery.
-   - Reduce the time players spend recovering from injuries.
-
-4. **Financial Advisors**:
-   - Help manage the club's finances.
-   - Optimize expenses and ensure financial stability.
-
 ## Staff Attributes
 
 Each staff member has the following attributes:
@@ -36,7 +28,7 @@ Each staff member has the following attributes:
 
 - **Hiring**:
   - Staff can be hired through the staff market.
-  - The cost of hiring depends on their skill level and experience.
+  - The hiring of a staff costs a fixed amount of money.
 
 - **Managing**:
   - Staff members require weekly salaries.

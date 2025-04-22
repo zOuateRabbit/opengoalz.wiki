@@ -1,25 +1,81 @@
-# Training and Updates
+# Training
 
-## Main Skills
+## Overview
 
-Main skills are updated weekly based on:
+Player stats are updated weekly based on several factors, including age, staff weight, and training coefficients. These updates reflect the player's development and align with the club manager's strategy.
 
-- **Age**: Younger players improve faster.
-- **Staff Weight**: The quality of the club's staff affects training efficiency.
-- **Training Coefficients**: Each attribute has a training coefficient that determines how much it improves (determined by the manager).
-- **Played Position**: The position played during a game.
+---
 
-## Other Skills
+## Main Stats
 
-Other skills are updated weekly and during games.
+The main football [stats](Stats) are:
 
-## Features
+- **Keeper**: Goalkeeping ability (for defense).
+- **Defense**: Defensive skills (for defense).
+- **Passes**: Passing accuracy (for goal opportunities and attacks).
+- **Playmaking**: Ability to generate goal opportunities.
+- **Winger**: Skills on the wing for side attacks.
+- **Scoring**: Goal-scoring ability (for attacks).
+- **Freekick**: Free kick accuracy.
 
-- **Players Training**: Training happens automatically based on various factors (age, player skill, played position, and staff skill).
-- **Multiple Multiverses with Different Game Speeds**:
-  - Speed1: 1 game per week (default).
-  - Speed2: 2 games per week.
-  - Speed7: 7 games per week (1 per day).
-  - Speed14: 14 games per week (2 per day).
-- **Elo Ranking System**: [Elo ranking system](https://en.wikipedia.org/wiki/World_Football_Elo_Ratings) to compare clubs with each other.
-- **Money Management**: Recycles money in a closed loop (to avoid inflation and make money management challenging), with salaries and expenses split and returned to clubs according to their rankings.
+---
+
+## Factors Affecting Training
+
+### 1. **Age**
+
+- Younger players improve faster.
+- Older players improve slower and eventually start to decline.
+
+### 2. **Staff Weight**
+
+- Represents the quality of the club's staff and facilities.
+- Determined by the club's weekly investment.
+- Higher staff weight improves training efficiency and reduces randomness.
+
+### 3. **Training Coefficients**
+
+- Each stat has a coefficient set by the club manager to prioritize training focus.
+- Example coefficients for a goalkeeper:
+
+```json
+{
+  "Keeper": 1.0,
+  "Defense": 0.5,
+  "Passes": 0.5,
+  "Playmaking": 0,
+  "Winger": 0,
+  "Scoring": 0,
+  "Freekick": 1
+}
+```
+
+---
+
+## How Training Works
+
+1. **Training Points Distribution**
+   - Players have a certain number of training points available each week.
+   - Points are distributed across stats based on the training coefficients.
+   - Adjustments are made based on staff weight and randomness.
+
+2. **Randomness**
+   - Adds variability to simulate real-world unpredictability.
+   - Higher staff weight reduces the impact of randomness.
+
+3. **Stat Updates**
+   - Training points are applied to stats proportionally.
+   - Improvements are capped to prevent stats from exceeding 100.
+
+---
+
+## Example
+
+If a player has 10 training points and the coefficients above, the points will be distributed as follows:
+
+- **Keeper**: 1.0 (highest priority) receives the most points.
+- **Defense** and **Passes**: 0.5 each receive fewer points.
+- **Playmaking**, **Winger**, and **Scoring**: 0 (no focus) receive no points.
+- **Freekick**: 1 (high priority) receives significant points.
+
+This ensures that players improve in alignment with the manager's strategy while maintaining some unpredictability.

@@ -1,104 +1,121 @@
 # How a Game is Simulated
 
-In OpenGoalz, games are simulated using various factors to create a realistic match experience. The simulation process is divided into several steps, each handled by specific PostgreSQL functions. Here's an overview:
+In OpenGoalz, games are simulated by fetching player stats, calculating team weights, and simulating minute-by-minute gameplay. The simulation includes events such as:
 
-## Overview of the Simulation Process
+- **Goals**: Determined by attack and defense weights.
+- **Substitutions**: Players are substituted based on game context.
+- **Fatigue**: Players lose energy as the game progresses.
+- **Injuries**: Random events that can affect players.
 
-1. **Game Setup**: Retrieve game and team details, and perform initial checks.
-2. **Player and Team Data**: Fetch player stats and calculate team weights.
-3. **Game Periods**: Simulate each period of the game (e.g., halves, extra time).
-4. **Minute-by-Minute Simulation**: Generate events like goals and substitutions.
-5. **Game Results**: Calculate final scores and update player stats.
-
-For technical details, see the SQL functions:
-
-- [simulate_game_main.sql](../../sql/functions/simulate_game/simulate_game_main.sql)
-- [simulate_game_minute.sql](../../sql/functions/simulate_game/simulate_game_minute.sql)
-- [simulate_game_goal_opportunity.sql](../../sql/functions/simulate_game/simulate_game_goal_opportunity.sql)
+Every minute, the higher the attack compared to the defense, the more likely a goal opportunity will be created.
+Then if a goal opportunity is generated, the higher the midfield weight, the more likely the given team will have the opportunity.
+When a goal opportunity is generated, the game randomly decides if it's a center or side attack.
+Based on the difference between the two teams' weights (for the given side), the game determines if the goal opportunity is successful or not.
 
 ---
 
-## 1. Game Setup
+## 1. Overview of the Simulation Process
 
-- **Details Retrieval**:
-  - Fetch participating clubs, players, and team compositions.
-  - Validate team compositions to ensure both clubs can participate.
-- **SQL Function**: `simulate_game_main.sql` handles this step.
+### Step 1: Fetch Player and Team Data
 
----
+The simulation begins by fetching [player](Players) stats and calculating team weights. Player [stats](Stats) are stored in an array:
 
-## 2. Player and Team Data
+| **Stats Array** |
+|------------------|
+| Keeper           |
+| Defense          |
+| Passes           |
+| Playmaking       |
+| Winger           |
+| Scoring          |
+| Freekick         |
+| Motivation       |
+| Form             |
+| Experience       |
+| Stamina          |
+| Energy           |
 
-- **Player Stats**:
-  - Attributes like defense, passing, scoring, stamina, and energy are fetched.
-  - Example stats array: `{keeper, defense, passes, playmaking, winger, scoring, freekick, motivation, form, experience, stamina, energy}`.
-- **Team Weights**:
-  - Calculated based on player positions, stats, and energy levels.
-  - Represent team strengths in areas like defense, midfield, and attack.
+Using these stats, team weights are calculated for 7 key positions:
 
-### Matrix Calculations for Team Weights
+| **Team Weights** |                |                |
+|------------------|----------------|----------------|
+| Left Defense     | Central Defense| Right Defense  |
+|                  | Midfield       |                |
+| Left Attack      | Central Attack | Right Attack   |
 
-1. **Player Stats Matrix**:
-   - Each player has a stats array.
-2. **Position-Based Weights**:
-   - Positional multipliers determine stat contributions.
-3. **Energy Coefficient**:
-   - Scales player impact based on energy (`energy / 100.0`).
-4. **Team Weights Calculation**:
-   - Combine stats, positional weights, and energy coefficients.
-5. **Example**:
-   - A defender's contribution to "left defense" is calculated as:
+This results in the following array:
 
-     ```
-     left_defense_weight = (defense_stat * position_weight) * energy_coefficient
-     ```
+| **Team Weights Array** |
+|-------------------------|
+| Left Defense            |
+| Central Defense         |
+| Right Defense           |
+| Midfield                |
+| Left Attack             |
+| Central Attack          |
+| Right Attack            |
 
-- **SQL Function**: `simulate_game_main.sql` calculates and stores these weights.
+The calculation is performed as follows:
 
----
-
-## 3. Game Periods
-
-- **Structure**:
-  - **First Half**: 45 minutes + extra time.
-  - **Second Half**: 45 minutes + extra time.
-  - **Extra Time**: Two 15-minute halves (if applicable).
-  - **Penalty Shootout**: If tied after extra time in cup matches.
-- **Updates**:
-  - Player energy and performance are updated.
-  - Team weights are recalculated dynamically.
-- **SQL Function**: `simulate_game_main.sql` orchestrates period simulations.
+```
+{Team Weight} = [Coefficient Matrix for the position] * {Player Stats Array}
+```
 
 ---
 
-## 4. Minute-by-Minute Simulation
+### Step 2: Simulate the Game
 
-- **Event Generation**:
-  - Simulate each minute using `simulate_game_minute.sql`.
-  - Events include goal opportunities, substitutions, and injuries.
-- **Goal Opportunities**:
-  - Determined by `simulate_game_goal_opportunity.sql`.
-  - Factors include player attributes, team weights, and random chance.
-- **Dynamic Updates**:
-  - Player stats (e.g., energy, experience) are updated during the simulation.
+The game is simulated minute by minute. Each minute, the simulation checks for events like goal opportunities, substitutions, and fatigue effects.
 
 ---
 
-## 5. Game Results
+## 2. Calculating Goal Opportunity Probability
 
-- **Final Scores**:
-  - Calculate scores, including penalties if applicable.
-- **Player Stats**:
-  - Update attributes like energy and experience based on performance.
-- **Database Updates**:
-  - Store results and notify clubs.
-- **SQL Function**: `simulate_game_main.sql` finalizes results and updates the database.
+The probability of a goal opportunity being generated each minute is based on the sum of attack and defense weights for both teams:
+
+```
+Probability of a goal opportunity each minute =
+  0.05 * (1 + (sum of attack weights for both teams / sum of defense weights for both teams) / 100)
+```
 
 ---
 
-## Technical Details
+## 3. Determining Goal Opportunities
 
-- **SQL Functions**:
-  - [simulate_game_main.sql](../../sql/functions/simulate_game/simulate_game_main.sql): Manages the entire simulation process.
-  - [simulate_game_minute.sql](../../sql/functions/simulate_game/simulate_game_minute.sql): Simulates each minute of the game.
-  - [simulate_game_goal_opportunity.sql](../../sql/functions/simulate_game/simulate_game_goal_opportunity.sql): Handles goal-scoring opportunities.
+If a goal opportunity is generated, the simulation determines:
+
+1. **Which Team Gets the Opportunity**:
+   The probability is based on the midfield weights of both teams:
+
+   ```
+   Probability of a goal opportunity for the left team =
+   LEAST(GREATEST((left midfield / right midfield) - 0.5, 0.2), 0.8)
+   ```
+
+2. **Type of Attack**:
+   The simulation randomly decides if the attack is through the center or the sides.
+
+3. **Success of the Opportunity**:
+   The success is determined by comparing the weights of the attacking and defending teams for the specific side of the attack.
+
+---
+
+## 4. Assigning Players to Events
+
+For each goal opportunity, the simulation randomly selects players for the following roles:
+
+- **Scorer**: The player who scores the goal.
+- **Passer**: The player who assists the goal.
+- **Defender at Fault**: The defender responsible for the failed defense.
+
+---
+
+## 5. Technical Details
+
+### SQL Functions Used in the Simulation
+
+- **[simulate_game_main.sql](../../sql/functions/simulate_game/simulate_game_main.sql)**: Manages the overall simulation process, including fetching data and looping through game periods.
+- **[simulate_game_minute.sql](../../sql/functions/simulate_game/simulate_game_minute.sql)**: Simulates each minute of the game, including goal opportunities and score updates.
+- **[simulate_game_goal_opportunity.sql](../../sql/functions/simulate_game/simulate_game_goal_opportunity.sql)**: Handles the logic for determining whether a goal opportunity results in a goal.
+
+These SQL functions work together to simulate the game, calculate probabilities, and update the game state in the database.

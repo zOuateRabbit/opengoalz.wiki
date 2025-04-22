@@ -4,9 +4,9 @@
 
 Before you begin, ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/) (version 14 or higher)
+- [Flutter](https://flutter.dev/) (latest stable version)
 - [Git](https://git-scm.com/)
-- A code editor, such as [Visual Studio Code](https://code.visualstudio.com/)
+- A code editor, such as [Visual Studio Code](https://code.visualstudio.com/) with the Flutter extension
 
 ## Steps
 
@@ -20,17 +20,17 @@ Before you begin, ensure you have the following installed:
 2. **Install Dependencies**:
 
    ```bash
-   npm install
+   flutter pub get
    ```
 
 3. **Run the Development Server**:
 
    ```bash
-   npm start
+   flutter run
    ```
 
 4. **Access the Application**:
-   Open your browser and navigate to `http://localhost:3000`.
+   Follow the instructions in the terminal to launch the app on an emulator or connected device.
 
 ## Additional Notes
 

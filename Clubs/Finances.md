@@ -2,15 +2,26 @@
 
 ## Weekly Financial Updates
 
-Each week, the game updates the financial status of each club. Here are the key points:
+Each week, the game updates the financial status of each [club](Clubs). Here are the key points:
 
-- **Staff and Scouting Expenses**: Club's staff and scouting expenses are applied based on target value and available cash.
-- **Player Expenses**: Players' expenses are paid based on the club's available cash and the expenses ratio.
-- **Debt Handling**: Clubs in debt receive notifications, and their staff, scouts, and players are not paid.
-- **Tax**: Clubs pay a tax of 1% of their available cash.
+- **Staff and Scouting Expenses**:
+  - Staff and scouting expenses are applied based on the club's target values and available cash.
+  - If the club has at least three times the target expense in cash, the full target expense is applied; otherwise, no expense is applied.
 
-## Player Management
+- **Player Expenses**:
+  - Players' expenses are paid based on the club's available cash and the target expense ratio.
+  - If the club has sufficient cash, missed expenses from previous weeks may also be paid.
 
-- **Minimum Players**: Clubs must have at least 11 players. If a club has fewer than 11 players:
-  - Normal Clubs: Game is forfeit resulting in a 3-0 loss.
-  - Bot Clubs: New players are created.
+- **Debt Handling**:
+  - Clubs with negative cash are considered in debt.
+  - Clubs in debt do not pay their staff, scouts, or players and receive a notification about their financial situation.
+
+- **Tax**:
+  - Clubs pay a tax of 5% of their available cash, but only if the cash is positive.
+
+- **Revenue and Expense Updates**:
+  - Clubs' revenues and expenses are updated weekly, including sponsor revenues, transfer revenues, and various expenses (e.g., training, scouting, players, and tax).
+  - The club's cash is adjusted based on the total revenues and expenses.
+
+- **League Finances**:
+  - League finances are updated based on the total expenses and sponsor revenues of the clubs within the league.

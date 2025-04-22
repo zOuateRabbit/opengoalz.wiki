@@ -19,7 +19,7 @@ Below is the sidebar navigation for quick access to all sections of the wiki:
   - [Staff](Staff)
 - **Players**
   - [Players Overview](Players)
-  - [Attributes](Attributes)
+  - [Stats](Stats)
   - [Training](Training)
 - **Transfers**
   - [Transfers](Transfers)
