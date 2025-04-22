@@ -28,7 +28,6 @@ Below is the sidebar navigation for quick access to all sections of the wiki:
   - [Games Simulation](Games_Simulation)
 - **Development**
   - [TODO](TODO)
-  - [Setup](Development/Setup)
   - [Contributing Guidelines](Contributing)
 
 ## Contributing
