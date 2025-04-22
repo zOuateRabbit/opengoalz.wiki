@@ -19,5 +19,5 @@
   - [Games Simulation](Games_Simulation)
 - **Development**
   - [TODO](TODO)
-  - [Setup](Development/Setup)
+  - [Setup](Setup)
   - [Contributing Guidelines](Contributing)
