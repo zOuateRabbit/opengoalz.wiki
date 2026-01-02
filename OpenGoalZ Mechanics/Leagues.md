@@ -61,10 +61,12 @@ Winner gets promoted, loser plays against the 5th place of the upper league.
 
 Playoff between the 2nd and 3rd clubs of the lower leagues for promotion to the upper league.
 
-| Week 11      | Week 12      | Week 13-14            |
-|--------------|--------------|-----------------------|
-| B2 vs C3     | Winners      | Playoff: Winner vs A4 |
-| B3 vs C2     |              |                       |
+| Round         | Match                  | Outcome / Next Match           |
+|---------------|------------------------|--------------------------------|
+| Week 11       | B2 vs C3               | Winner advances to next round  |
+| Week 11       | B3 vs C2               | Winner advances to next round  |
+| Week 12       | Winners (from above)   | Winner is Barrage 2 Champion   |
+| Week 13-14    | Barrage 2 Winner vs A4 | Winner plays in upper league   |
 
 ### Top-Level League (Level 1)
 
@@ -80,17 +82,17 @@ These leagues do not have any lower leagues to be relegated to. Instead, they ha
 
 ### Summary Table: Promotion and Relegation
 
-| League Level      | Rank | Outcome                                                                 |
-|-------------------|------|-------------------------------------------------------------------------|
-| **Level 1**       | 1st  | Qualifies for International Champions Cup                               |
-|                   | 2nd  | Qualifies for 2nd International Cup                                     |
-|                   | 3rd  | Qualifies for 3rd International Cup                                     |
-| **Normal Leagues**| 1st  | Plays First Barrage for promotion                                       |
-|                   | 2nd  | Competes in Second Barrage                                              |
-|                   | 3rd  | Competes in Second Barrage                                              |
-|                   | 4th  | Plays barrage game against Second Barrage winner                        |
-|                   | 5th  | Plays barrage game against First Barrage loser                          |
-|                   | 6th  | Relegated to lower league                                               |
-| **Last Level**    | 4th  | Plays friendly games against other teams in the same level              |
-|                   | 5th  | Plays friendly games against other teams in the same level              |
-|                   | 6th  | Plays friendly games against other teams in the same level              |
+| League Level      | Rank | Outcome                                              |
+|-------------------|------|------------------------------------------------------|
+| **Level 1**       | 1st  | International Champions Cup                          |
+|                   | 2nd  | 2nd International Cup                                |
+|                   | 3rd  | 3rd International Cup                                |
+| **Normal Leagues**| 1st  | First Barrage                                        |
+|                   | 2nd  | Second Barrage                                       |
+|                   | 3rd  | Second Barrage                                       |
+|                   | 4th  | Barrage game against Second Barrage winner           |
+|                   | 5th  | Barrage game against First Barrage loser             |
+|                   | 6th  | Relegated to lower league                            |
+| **Last Level**    | 4th  | Friendly games against other teams in the same level |
+|                   | 5th  | Friendly games against other teams in the same level |
+|                   | 6th  | friendly games against other teams in the same level |
