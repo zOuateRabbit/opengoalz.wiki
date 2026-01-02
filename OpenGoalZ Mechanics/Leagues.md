@@ -1,53 +1,28 @@
 # Leagues
 
-## Overview
+Each continent has its own pyramidal structure of leagues where each league is connected to lower and upper leagues.
+Each league consists of 6 clubs competing against each other over a season, with promotion and relegation based on their performance.
 
-The league system in OpenGoalz is designed to provide a competitive and dynamic structure for clubs. Each club competes in a league with 5 other clubs, aiming for promotion to higher levels or avoiding relegation to lower levels. The league system is organized hierarchically across continents and levels.
-
-## League Levels
-
-Each continent has a hierarchical league structure, with the number of leagues and levels depending on the number of active clubs. The structure expands as more clubs join the game:
-
-- **Level 1**: 1 league (top level).
-- **Level 2**: 2 leagues.
-- **Level 3**: 4 leagues.
-- **Level 4**: 8 leagues.
-- ...and so on.
-
-Each league consists of 6 clubs, and the number of leagues at each level is determined by the number of active clubs in that continent. The leagues are connected in a way that allows for promotion and relegation between them.
-
-### Relationship Between Upper and Lower Leagues
-
-Each league at a higher level (e.g., Level **n**) is directly connected to **two lower leagues** at the level below (e.g., Level **n + 1**). This relationship determines how promotions and relegations are handled.
-
-#### Hierarchical Structure
-
-Below is a visual representation of how leagues are connected:
+## Relationship Between Leagues
 
 ```sh
-          Level 1
-            |
-     -----------------
-     |               |
-  Level 2.1       Level 2.2
+                               L1
+                               |
+                --------------------------------
+                |                              |
+               L2.1                           L2.2
+                |                              |
+        -----------------              -----------------
+        |               |              |               |
+       L3.1            L3.2           L3.3            L3.4
+        |               |              |               |
+    ---------      ---------      ---------      ---------
+    |       |      |       |      |       |      |       | 
+    |       |      |       |      |       |      |       |
+  L4.1    L4.2   L4.3    L4.4    L4.5    L4.6   L4.7    L4.8
 ```
 
-The Level 1 league (considered here as the upper league) is connected to two Level 2 leagues (considered here the lower leagues) (Level 2.1 and Level 2.2). Each of these Level 2 leagues can be further connected to lower levels, creating a cascading structure.
-
-```sh
-            Level 1
-                |
-        -----------------
-        |               |
-    Level 2.1       Level 2.2
-        |               |
-    ---------      ---------
-    |       |      |       |
-    |       |      |       |
-  L3.1    L3.2   L3.3    L3.4
-```
-
-#### Promotions and Relegations Between Connected Leagues
+## Promotions and Relegations Between Connected Leagues
 
 - **Promotion**:
   - The **1st place teams** from the two lower leagues (e.g., Level 2.1 and Level 2.2) compete in a playoff (First Barrage) to determine who gets promoted to the upper league (e.g., Level 1).
@@ -62,6 +37,57 @@ This cascading structure ensures that every league is part of a clear promotion 
 ## Promotion and Relegation
 
 At the end of each season, clubs are promoted or relegated based on their performance in the league. The rules differ for **Normal Leagues** (Levels 2 and below but not the last level), **Top-Level League** (Level 1), and **Last Level Leagues**.
+
+```txt
+                            League A
+                               |
+                              1.A1
+                              2.A2
+                              3.A3
+                              4.A4 
+                              5.A5 (Plays )
+                              6.A6 (Relegated)
+                               |
+                --------------------------------
+                |                              |
+             League B                        League C
+                |                              |
+               1.B1 (Barrage1 vs C1)          1.C1 (Barrage1 vs B1)
+               2.B2 (Barrage2 vs C3)          2.C2 (Barrage2 vs B3)
+               3.B3 (Barrage2 vs C2)          3.C3 (Barrage2 vs B2)
+               4.B4                           4.C4
+               5.B5                           5.C5
+               6.B6                           6.C6
+```
+
+```mermaid
+graph TD
+  Level1[Level 1]
+  Level2[Level 2]
+  Level3[Level 3]
+  Level1 -- "Relegation" --> Level2
+  Level2 -- "Promotion" --> Level1
+  Level2 -- "Relegation" --> Level3
+  Level3 -- "Promotion" --> Level2
+```
+
+
+Barrage 1: First Barrage for Promotion
+
+| Week 11-12        | Week 13-14           |
+|-------------------|----------------------|
+| Playoff: B1 vs C1 | Playoff: Loser vs A5 |
+
+Barrage 2: Second Barrage for Promotion
+
+| Week 11      | Week 12      | Week 13           | Week 14           |
+|--------------|--------------|-------------------|-------------------|
+| B2 vs C3     |              | Winner vs A4      |                   |
+| B3 vs C2     |              |                   |                   |
+
+
+
+
 
 ### Normal Leagues (Levels 2 and Below but Not Last Level)
 
@@ -113,15 +139,15 @@ Top-performing clubs in Level 1 leagues qualify for international cups, where th
 
 | League Level      | Rank | Outcome                                                                 |
 |-------------------|------|-------------------------------------------------------------------------|
-| **Level 1**       | 1st  | Qualifies for International Champions Cup                              |
-|                   | 2nd  | Qualifies for 2nd International Cup                                    |
-|                   | 3rd  | Qualifies for 3rd International Cup                                    |
-| **Normal Leagues**| 1st  | Plays First Barrage for promotion                                      |
-|                   | 2nd  | Competes in Second Barrage                                            |
-|                   | 3rd  | Competes in Second Barrage                                            |
-|                   | 4th  | Plays barrage game against Second Barrage winner                      |
-|                   | 5th  | Plays barrage game against First Barrage loser                        |
-|                   | 6th  | Relegated to lower league                                             |
-| **Last Level**    | 4th  | Plays friendly games against other teams in the same level            |
-|                   | 5th  | Plays friendly games against other teams in the same level            |
-|                   | 6th  | Plays friendly games against other teams in the same level            |
+| **Level 1**       | 1st  | Qualifies for International Champions Cup                               |
+|                   | 2nd  | Qualifies for 2nd International Cup                                     |
+|                   | 3rd  | Qualifies for 3rd International Cup                                     |
+| **Normal Leagues**| 1st  | Plays First Barrage for promotion                                       |
+|                   | 2nd  | Competes in Second Barrage                                              |
+|                   | 3rd  | Competes in Second Barrage                                              |
+|                   | 4th  | Plays barrage game against Second Barrage winner                        |
+|                   | 5th  | Plays barrage game against First Barrage loser                          |
+|                   | 6th  | Relegated to lower league                                               |
+| **Last Level**    | 4th  | Plays friendly games against other teams in the same level              |
+|                   | 5th  | Plays friendly games against other teams in the same level              |
+|                   | 6th  | Plays friendly games against other teams in the same level              |
