@@ -24,19 +24,7 @@ Each league consists of 6 clubs competing against each other over a season, with
 
 ## Promotions and Relegations Between Connected Leagues
 
-- **Promotion**:
-  - The **1st place teams** from the two lower leagues (e.g., Level 2.1 and Level 2.2) compete in a playoff (First Barrage) to determine who gets promoted to the upper league (e.g., Level 1).
-  - The **loser** of the First Barrage plays a playoff against the **5th place team** from the upper league for another chance at promotion.
-
-- **Relegation**:
-  - The **6th place team** from the upper league (e.g., Level 1) is relegated to one of the two lower leagues (e.g., Level 2.1 or Level 2.2).
-  - The specific lower league they are relegated to depends on the geographic or structural alignment of the leagues.
-
-This cascading structure ensures that every league is part of a clear promotion and relegation pathway, maintaining a dynamic and competitive environment.
-
-## Promotion and Relegation
-
-At the end of each season, clubs are promoted or relegated based on their performance in the league. The rules differ for **Normal Leagues** (Levels 2 and below but not the last level), **Top-Level League** (Level 1), and **Last Level Leagues**.
+The promotion and relegation system is between the 3 clubs that finished last in the upper league and the top 3 clubs from the two connected lower leagues.
 
 ```txt
                             League A
@@ -44,9 +32,9 @@ At the end of each season, clubs are promoted or relegated based on their perfor
                               1.A1
                               2.A2
                               3.A3
-                              4.A4 
-                              5.A5 (Plays )
-                              6.A6 (Relegated)
+                              4.A4 (Playoff with Winner of Barrage2)
+                              5.A5 (Playoff with Loser of Barrage1)
+                              6.A6 (Relegated with Winner of Barrage1)
                                |
                 --------------------------------
                 |                              |
@@ -60,82 +48,37 @@ At the end of each season, clubs are promoted or relegated based on their perfor
                6.B6                           6.C6
 ```
 
-```mermaid
-graph TD
-  Level1[Level 1]
-  Level2[Level 2]
-  Level3[Level 3]
-  Level1 -- "Relegation" --> Level2
-  Level2 -- "Promotion" --> Level1
-  Level2 -- "Relegation" --> Level3
-  Level3 -- "Promotion" --> Level2
-```
+### Barrage 1
 
-
-Barrage 1: First Barrage for Promotion
+Playoff between the top clubs of the lower leagues for promotion to the upper league.
+Winner gets promoted, loser plays against the 5th place of the upper league.
 
 | Week 11-12        | Week 13-14           |
 |-------------------|----------------------|
 | Playoff: B1 vs C1 | Playoff: Loser vs A5 |
 
-Barrage 2: Second Barrage for Promotion
+### Barrage 2
 
-| Week 11      | Week 12      | Week 13           | Week 14           |
-|--------------|--------------|-------------------|-------------------|
-| B2 vs C3     |              | Winner vs A4      |                   |
-| B3 vs C2     |              |                   |                   |
+Playoff between the 2nd and 3rd clubs of the lower leagues for promotion to the upper league.
 
-
-
-
-
-### Normal Leagues (Levels 2 and Below but Not Last Level)
-
-#### 1st Place: First Barrage for Promotion
-
-- **Week 11 and 12**: The 1st place team competes in a playoff game (First Barrage) against:
-  - The 1st place team of the opposite league (same level league connected to the same upper league).
-- **Outcome**:
-  - **Winner**: Promoted to the upper league.
-  - **Loser**: Plays another playoff game against the 5th place team of the upper league in **Week 13 and 14**:
-    - **Winner**: Plays in the upper league next season.
-    - **Loser**: Remains in the lower league.
-
-#### 2nd and 3rd Places: Second Barrage for Promotion
-
-- Compete in the Second Barrage for a chance to move up to the upper league.
-
-#### 4th, 5th, and 6th Places
-
-- **4th Place**: Plays a barrage game against the winner of the Second Barrage.
-- **5th Place**: Plays a barrage game against the loser of the First Barrage.
-- **6th Place**: Relegated to the next lower league, replaced by the winner of the First Barrage.
+| Week 11      | Week 12      | Week 13-14            |
+|--------------|--------------|-----------------------|
+| B2 vs C3     | Winners      | Playoff: Winner vs A4 |
+| B3 vs C2     |              |                       |
 
 ### Top-Level League (Level 1)
 
-#### 1st, 2nd, and 3rd Places: International Cups
+#### 1st, 2nd, and 3rd Places: International Cups between Continents
 
-- **1st Place**: Qualifies for the International Champions Cup, competing against champions from other continents.
-- **2nd Place**: Qualifies for the 2nd International Cup, competing against other 2nd place teams from different continents.
-- **3rd Place**: Qualifies for the 3rd International Cup, competing against other 3rd place teams from different continents.
+- **1st Place**: International Champions Cup
+- **2nd Place**: 2nd International Cup
+- **3rd Place**: 3rd International Cup
 
 ### Last Level Leagues
 
 These leagues do not have any lower leagues to be relegated to. Instead, they have a different structure for the last three places:
 
-#### 4th, 5th, and 6th Places: Friendly Games
-
-- These teams will play friendly games against themselves and other teams in the same level from the opposite league.
-
-## International Cups
-
-Top-performing clubs in Level 1 leagues qualify for international cups, where they compete against the best clubs from other continents:
-
-- **International Champions Cup**: For league champions.
-- **2nd International Cup**: For second-place teams.
-- **3rd International Cup**: For third-place teams.
-
-## Summary Table: Promotion and Relegation
+### Summary Table: Promotion and Relegation
 
 | League Level      | Rank | Outcome                                                                 |
 |-------------------|------|-------------------------------------------------------------------------|
