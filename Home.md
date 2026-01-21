@@ -26,9 +26,6 @@ Below is the sidebar navigation for quick access to all sections of the wiki:
   - [Poaching](Poaching)
 - **Games**
   - [Games Simulation](Games_Simulation)
-- **Development**
-  - [TODO](TODO)
-  - [Contributing Guidelines](Contributing)
 
 ## Contributing
 

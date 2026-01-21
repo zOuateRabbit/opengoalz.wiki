@@ -17,6 +17,3 @@
   - [Poaching](Poaching)
 - **Games**
   - [Games Simulation](Games_Simulation)
-- **Development**
-  - [TODO](TODO)
-  - [Contributing Guidelines](Contributing)
